@@ -300,7 +300,10 @@
         f['cf-message'].value.trim()
       ];
       var link = 'https://wa.me/' + WA + '?text=' + encodeURIComponent(lines.join('\n'));
-      if (window.s99TrackWhatsApp) window.s99TrackWhatsApp();
+      if (window.s99Lead) {
+        window.s99Lead({ form: 'Website contact form', name: name, phone: phone, company: f['cf-company'].value.trim(),
+                         service: f['cf-service'].value, message: f['cf-message'].value.trim() });
+      } else if (window.s99TrackWhatsApp) window.s99TrackWhatsApp();
       var w = window.open(link, '_blank');
       if (w) { try { w.opener = null; } catch (x) {} } else { window.location.href = link; }
     });
