@@ -90,12 +90,6 @@ footer a{color:#bdbdbd}
       </select>
       <input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel-national" maxlength="20" required>
     </div>
-    <label for="email" data-t="email"></label>
-    <input id="email" name="email" type="email" autocomplete="email" maxlength="120">
-    <label data-t="need"></label>
-    <div class="chips" id="needs"></div>
-    <label for="note" data-t="note"></label>
-    <textarea id="note" name="note" rows="3" maxlength="600"></textarea>
     <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
     <p class="err" id="err" role="alert"></p>
     <button class="send" type="submit" data-t="send"></button>
@@ -148,12 +142,6 @@ footer a{color:#bdbdbd}
     document.documentElement.lang = lang; document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
     document.querySelectorAll('[data-t]').forEach(function (el) { el.textContent = t[el.getAttribute('data-t')]; });
     document.getElementById('lang').textContent = t.other;
-    var box = document.getElementById('needs'), picked = [].map.call(box.querySelectorAll('input:checked'), function (i) { return +i.value; });
-    box.innerHTML = '';
-    t.needs.forEach(function (n, i) {
-      var l = document.createElement('label'), c = document.createElement('input');
-      c.type = 'checkbox'; c.value = i; c.checked = picked.indexOf(i) > -1; l.appendChild(c); l.appendChild(document.createTextNode(n)); box.appendChild(l);
-    });
     var r = document.getElementById('rep');
     if (rep) { r.hidden = false; r.textContent = t.met + (lang === 'ar' ? rep.ar : rep.name); }
     var hello = 'https://wa.me/' + WA + '?text=' + encodeURIComponent(t.msg);
@@ -172,15 +160,10 @@ footer a{color:#bdbdbd}
     if (num.length < 6) { err.textContent = t.errPhone; f.phone.focus(); return; }
     err.textContent = '';
     var phone = (f.cc.value === '+' ? '+' : f.cc.value) + num;
-    var needs = [].map.call(document.querySelectorAll('#needs input:checked'), function (i) { return T.en.needs[+i.value]; }).join(', ');
     var repName = rep ? rep.name : '';
-    if (window.s99Lead) window.s99Lead({ form: 'Food Africa booth' + (repName ? ' · ' + repName : ''), name: name, company: company, phone: phone,
-      email: f.email.value.trim(), service: needs, message: f.note.value.trim(), rep: repName });
+    if (window.s99Lead) window.s99Lead({ form: 'Food Africa booth' + (repName ? ' · ' + repName : ''), name: name, company: company, phone: phone, rep: repName });
     var lines = [t.msg + (repName ? ' (' + (lang === 'ar' ? rep.ar : repName) + ')' : ''), '',
       (lang === 'ar' ? 'الاسم: ' : 'Name: ') + name, (lang === 'ar' ? 'الشركة: ' : 'Company: ') + company, (lang === 'ar' ? 'الرقم: ' : 'Phone: ') + phone];
-    if (f.email.value.trim()) lines.push((lang === 'ar' ? 'الإيميل: ' : 'Email: ') + f.email.value.trim());
-    if (needs) lines.push((lang === 'ar' ? 'مهتم بـ: ' : 'Interested in: ') + needs);
-    if (f.note.value.trim()) lines.push('', f.note.value.trim());
     var link = 'https://wa.me/' + WA + '?text=' + encodeURIComponent(lines.join('\n'));
     document.getElementById('waDone').href = link;
     form.hidden = true; document.getElementById('done').hidden = false; window.scrollTo(0, 0);
