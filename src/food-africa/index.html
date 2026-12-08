@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>S99 Marketing · Food Africa</title>
+<meta name="description" content="Nice to meet you at Food Africa. Leave your details and the S99 Marketing team will get back to you.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#000000">
+<link rel="icon" type="image/png" href="/assets/favicon.png">
+<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+<style>
+*{box-sizing:border-box;margin:0}
+html{background:#000;color:#fff;-webkit-text-size-adjust:100%}
+body{font:16px/1.55 "Cairo",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;min-height:100vh;background:radial-gradient(120% 60% at 50% 0%,#1d1d1d 0%,#000 60%)}
+.wrap{max-width:480px;margin:auto;padding:22px 18px 40px}
+.top{display:flex;justify-content:space-between;align-items:center}
+.top img{height:46px;width:auto}
+.lang{background:none;border:1px solid #444;color:#fff;border-radius:999px;padding:6px 14px;font:inherit;font-size:13px;cursor:pointer}
+.hero{margin:26px 0 18px}
+.tag{display:inline-block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#bdbdbd;border:1px solid #333;border-radius:999px;padding:4px 12px}
+h1{font-size:30px;line-height:1.2;margin:14px 0 8px;font-weight:800}
+.sub{color:#bdbdbd}
+.rep{margin-top:10px;color:#fff;font-size:14px}
+.quick{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:18px 0 22px}
+.quick a{display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 6px;border:1px solid #2c2c2c;border-radius:14px;color:#fff;text-decoration:none;font-size:13px;background:#0d0d0d}
+.quick a b{font-size:20px;line-height:1}
+form,.done{background:#fff;color:#111;border-radius:22px;padding:22px 18px}
+form h2,.done h2{font-size:20px;margin-bottom:4px}
+form p.hint{color:#555;font-size:14px;margin-bottom:14px}
+label{display:block;font-size:14px;font-weight:700;margin:12px 0 6px}
+input,select,textarea{width:100%;font:inherit;font-size:16px;padding:12px 14px;border:1.5px solid #d6d6d6;border-radius:12px;background:#fafafa;color:#111}
+input:focus,select:focus,textarea:focus{outline:none;border-color:#000;background:#fff}
+.row{display:grid;grid-template-columns:120px 1fr;gap:8px;direction:ltr}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{margin:0;font-weight:600;font-size:14px;border:1.5px solid #d6d6d6;border-radius:999px;padding:8px 12px;cursor:pointer;display:flex;gap:6px;align-items:center}
+.chips input{width:auto;margin:0;accent-color:#000}
+.chips label:has(input:checked){background:#000;color:#fff;border-color:#000}
+button.send{margin-top:18px;width:100%;border:0;border-radius:14px;background:#000;color:#fff;font:inherit;font-weight:800;font-size:17px;padding:15px;cursor:pointer}
+.err{color:#b00020;font-size:14px;min-height:20px;margin-top:8px}
+.small{color:#777;font-size:12px;margin-top:10px;text-align:center}
+.done{text-align:center}
+.done .ok{font-size:44px}
+.done a{display:block;margin-top:12px;padding:14px;border-radius:14px;text-decoration:none;font-weight:800}
+.done .wa{background:#25D366;color:#fff}
+.done .alt{border:1.5px solid #111;color:#111}
+.hp{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);opacity:0;pointer-events:none}
+html,body{overflow-x:hidden}
+footer{text-align:center;color:#777;font-size:12px;margin-top:22px}
+footer a{color:#bdbdbd}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <img src="/assets/img/logo-full.png" alt="S99 Marketing">
+    <button class="lang" id="lang" type="button">English</button>
+  </div>
+
+  <div class="hero">
+    <span class="tag" data-t="tag"></span>
+    <h1 data-t="h1"></h1>
+    <p class="sub" data-t="sub"></p>
+    <p class="rep" id="rep" hidden></p>
+  </div>
+
+  <div class="quick">
+    <a href="/s99-marketing.vcf" id="save"><b>＋</b><span data-t="save"></span></a>
+    <a href="#" id="wa" target="_blank" rel="noopener"><b>✆</b><span data-t="wa"></span></a>
+    <a href="/" id="work"><b>▶</b><span data-t="work"></span></a>
+  </div>
+
+  <form id="lead" novalidate>
+    <h2 data-t="fh"></h2>
+    <p class="hint" data-t="fp"></p>
+    <label for="name" data-t="name"></label>
+    <input id="name" name="name" autocomplete="name" maxlength="80" required>
+    <label for="company" data-t="company"></label>
+    <input id="company" name="company" autocomplete="organization" maxlength="120" required>
+    <label for="phone" data-t="phone"></label>
+    <div class="row">
+      <select id="cc" name="cc" aria-label="Country code">
+        <option value="+20">🇪🇬 +20</option><option value="+966">🇸🇦 +966</option><option value="+971">🇦🇪 +971</option>
+        <option value="+973">🇧🇭 +973</option><option value="+965">🇰🇼 +965</option><option value="+974">🇶🇦 +974</option>
+        <option value="+968">🇴🇲 +968</option><option value="+962">🇯🇴 +962</option><option value="+212">🇲🇦 +212</option>
+        <option value="+216">🇹🇳 +216</option><option value="+213">🇩🇿 +213</option><option value="+249">🇸🇩 +249</option>
+        <option value="+234">🇳🇬 +234</option><option value="+254">🇰🇪 +254</option><option value="+27">🇿🇦 +27</option>
+        <option value="+">🌍 Other</option>
+      </select>
+      <input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel-national" maxlength="20" required>
+    </div>
+    <label for="email" data-t="email"></label>
+    <input id="email" name="email" type="email" autocomplete="email" maxlength="120">
+    <label data-t="need"></label>
+    <div class="chips" id="needs"></div>
+    <label for="note" data-t="note"></label>
+    <textarea id="note" name="note" rows="3" maxlength="600"></textarea>
+    <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <p class="err" id="err" role="alert"></p>
+    <button class="send" type="submit" data-t="send"></button>
+    <p class="small" data-t="privacy"></p>
+  </form>
+
+  <div class="done" id="done" hidden>
+    <div class="ok">✓</div>
+    <h2 data-t="th"></h2>
+    <p data-t="tp"></p>
+    <a class="wa" id="waDone" href="#" target="_blank" rel="noopener" data-t="wa2"></a>
+    <a class="alt" href="/s99-marketing.vcf" data-t="save"></a>
+    <a class="alt" href="/" data-t="work"></a>
+  </div>
+
+  <footer>S99 Marketing · Cairo · Riyadh · Manama · Dubai<br><a href="https://www.instagram.com/s99marketing_agency/" target="_blank" rel="noopener">Instagram</a> · <a href="/">s99marketing.com</a></footer>
+</div>
+
+<script>
+(function () {
+  var COMPANY_WA = '201130696321';
+  /* Team at the booth: ?rep=<key> sends that visitor's lead to this person's WhatsApp. */
+  var REPS = {
+    ahmed: { name: 'Ahmed Saleh', ar: 'أحمد صالح', wa: COMPANY_WA }
+  };
+  var T = {
+    ar: { tag: 'Food Africa · معرض فود أفريقيا', h1: 'سعداء بمقابلتك 👋', sub: 'إحنا S99 Marketing: سوشيال ميديا، تصوير وإنتاج، حملات إنفلونسرز وإعلانات ممولة لبراندات الأكل والمشروبات في مصر والخليج.',
+      met: 'قابلت: ', save: 'احفظ رقمنا', wa: 'واتساب', work: 'شوف شغلنا', fh: 'سيب بياناتك ونكلمك', fp: 'دقيقة واحدة، وفريقنا هيتواصل معاك بعد المعرض بالتفاصيل والعروض.',
+      name: 'الاسم *', company: 'اسم الشركة / البراند *', phone: 'رقم الموبايل / واتساب *', email: 'الإيميل', need: 'مهتم بإيه؟', note: 'تحب تقولنا حاجة؟', send: 'إرسال',
+      privacy: 'بياناتك بتوصل لفريق S99 بس، ومش بتتشارك مع أي حد.', th: 'وصلتنا بياناتك 🎉', tp: 'شكرًا! هنتواصل معاك قريب. لو حابب تكمّل كلام دلوقتي، ابعتلنا على واتساب.',
+      wa2: 'كمّل معانا على واتساب', errName: 'اكتب اسمك.', errCo: 'اكتب اسم الشركة.', errPhone: 'اكتب رقم موبايل صحيح.',
+      needs: ['إدارة سوشيال ميديا', 'تصوير وفيديو', 'حملات إنفلونسرز', 'إعلانات ممولة', 'هوية بصرية', 'موقع إلكتروني'],
+      msg: 'أهلاً S99، أنا قابلتكم في معرض فود أفريقيا', other: 'English' },
+    en: { tag: 'Food Africa', h1: 'Great to meet you 👋', sub: 'We are S99 Marketing: social media, photo & video production, influencer campaigns and paid ads for food & beverage brands across Egypt and the Gulf.',
+      met: 'You met: ', save: 'Save contact', wa: 'WhatsApp', work: 'Our work', fh: 'Leave your details', fp: 'One minute — our team will follow up after the show with ideas and offers.',
+      name: 'Name *', company: 'Company / brand *', phone: 'Mobile / WhatsApp *', email: 'Email', need: 'What are you interested in?', note: 'Anything you want to tell us?', send: 'Send',
+      privacy: 'Your details go to the S99 team only. We never share them.', th: 'Got it, thank you 🎉', tp: 'We will be in touch soon. Want to keep talking now? Message us on WhatsApp.',
+      wa2: 'Continue on WhatsApp', errName: 'Please enter your name.', errCo: 'Please enter your company.', errPhone: 'Please enter a valid mobile number.',
+      needs: ['Social media management', 'Photo & video', 'Influencer campaigns', 'Paid ads', 'Branding', 'Website'],
+      msg: 'Hi S99, we met at Food Africa', other: 'العربية' }
+  };
+  var q = new URLSearchParams(location.search);
+  var rep = REPS[(q.get('rep') || '').toLowerCase()] || null;
+  var WA = (rep && rep.wa) || COMPANY_WA;
+  var lang = q.get('lang') === 'en' ? 'en' : 'ar';
+  var form = document.getElementById('lead');
+
+  function render() {
+    var t = T[lang];
+    document.documentElement.lang = lang; document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+    document.querySelectorAll('[data-t]').forEach(function (el) { el.textContent = t[el.getAttribute('data-t')]; });
+    document.getElementById('lang').textContent = t.other;
+    var box = document.getElementById('needs'), picked = [].map.call(box.querySelectorAll('input:checked'), function (i) { return +i.value; });
+    box.innerHTML = '';
+    t.needs.forEach(function (n, i) {
+      var l = document.createElement('label'), c = document.createElement('input');
+      c.type = 'checkbox'; c.value = i; c.checked = picked.indexOf(i) > -1; l.appendChild(c); l.appendChild(document.createTextNode(n)); box.appendChild(l);
+    });
+    var r = document.getElementById('rep');
+    if (rep) { r.hidden = false; r.textContent = t.met + (lang === 'ar' ? rep.ar : rep.name); }
+    var hello = 'https://wa.me/' + WA + '?text=' + encodeURIComponent(t.msg);
+    document.getElementById('wa').href = hello;
+  }
+  document.getElementById('lang').addEventListener('click', function () { lang = lang === 'ar' ? 'en' : 'ar'; render(); });
+  render();
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var t = T[lang], f = form.elements, err = document.getElementById('err');
+    if (f.website.value) return;
+    var name = f.name.value.trim(), company = f.company.value.trim(), num = f.phone.value.replace(/[^\d]/g, '').replace(/^0+/, '');
+    if (name.length < 2) { err.textContent = t.errName; f.name.focus(); return; }
+    if (company.length < 2) { err.textContent = t.errCo; f.company.focus(); return; }
+    if (num.length < 6) { err.textContent = t.errPhone; f.phone.focus(); return; }
+    err.textContent = '';
+    var phone = (f.cc.value === '+' ? '+' : f.cc.value) + num;
+    var needs = [].map.call(document.querySelectorAll('#needs input:checked'), function (i) { return T.en.needs[+i.value]; }).join(', ');
+    var repName = rep ? rep.name : '';
+    if (window.s99Lead) window.s99Lead({ form: 'Food Africa booth' + (repName ? ' · ' + repName : ''), name: name, company: company, phone: phone,
+      email: f.email.value.trim(), service: needs, message: f.note.value.trim(), rep: repName });
+    var lines = [t.msg + (repName ? ' (' + (lang === 'ar' ? rep.ar : repName) + ')' : ''), '',
+      (lang === 'ar' ? 'الاسم: ' : 'Name: ') + name, (lang === 'ar' ? 'الشركة: ' : 'Company: ') + company, (lang === 'ar' ? 'الرقم: ' : 'Phone: ') + phone];
+    if (f.email.value.trim()) lines.push((lang === 'ar' ? 'الإيميل: ' : 'Email: ') + f.email.value.trim());
+    if (needs) lines.push((lang === 'ar' ? 'مهتم بـ: ' : 'Interested in: ') + needs);
+    if (f.note.value.trim()) lines.push('', f.note.value.trim());
+    var link = 'https://wa.me/' + WA + '?text=' + encodeURIComponent(lines.join('\n'));
+    document.getElementById('waDone').href = link;
+    form.hidden = true; document.getElementById('done').hidden = false; window.scrollTo(0, 0);
+    var w = window.open(link, '_blank'); if (!w) location.href = link;
+  });
+})();
+</script>
+<script src="/assets/js/leads.js" defer></script>
+</body>
+</html>
