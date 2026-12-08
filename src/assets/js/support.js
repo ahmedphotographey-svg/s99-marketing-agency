@@ -27,6 +27,7 @@
     if (name.length < 2) { error.textContent = ar ? 'اكتب اسمك (حرفين على الأقل).' : 'Please enter your name (at least two characters).'; return; }
     if (!phone) { error.textContent = window.s99PhoneError; return; }
     visitor = {name:name, phone:phone}; error.textContent = ''; this.hidden = true;
+    if (window.s99Lead) window.s99Lead({ form: 'Chat assistant', name: name, phone: phone });
     document.getElementById('support-chat').hidden = false;
     var lead = document.getElementById('support-lead');
     lead.elements['lead-name'].value = name;
@@ -76,7 +77,8 @@
     error.textContent = '';
     var text = (ar ? 'طلب تواصل من موقع S99\nالاسم: ' : 'S99 website callback request\nName: ') + this.elements['lead-name'].value.trim() + '\n' + phone + '\n' + lastQuestion;
     var link = 'https://wa.me/' + wa + '?text=' + encodeURIComponent(text);
-    if (window.s99TrackWhatsApp) window.s99TrackWhatsApp();
+    if (window.s99Lead) window.s99Lead({ form: 'Callback request', name: this.elements['lead-name'].value.trim(), phone: phone, message: lastQuestion });
+    else if (window.s99TrackWhatsApp) window.s99TrackWhatsApp();
     window.open(link, '_blank', 'noopener');
   });
 })();
